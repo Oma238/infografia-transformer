@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -29,12 +28,46 @@
 </head>
 <body class="text-slate-800">
 
-    <!-- Hero Section -->
-    <header class="gradient-bg text-white py-16 px-6 text-center">
+    <!-- Sección de Cabecera -->
+    <header class="gradient-bg text-white py-12 px-6 text-center border-b-4 border-sky-500">
         <div class="max-w-4xl mx-auto">
-            <h1 class="text-4xl md:text-6xl font-bold mb-4">Attention Is All You Need</h1>
-            <p class="text-xl text-sky-400 font-semibold mb-6 italic">El nacimiento del Transformer (2017)</p>
-            <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-300">
+            
+            <!-- Contenedor de Logos -->
+            <div class="flex justify-between items-center mb-8">
+                <!-- Logo Universidad Continental -->
+                <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/20">
+                    <p class="text-[10px] uppercase tracking-tighter text-sky-300 font-bold mb-1">Universidad Continental</p>
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto">
+                        <svg viewBox="0 0 24 24" class="fill-sky-400" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3L1 9l11 6 11-6-11-6zm0 18l-10-5V9l10 5 10-5v9l-10 5z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Logo Ingeniería de Sistemas -->
+                <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/20">
+                    <p class="text-[10px] uppercase tracking-tighter text-sky-300 font-bold mb-1">Ing. de Sistemas</p>
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto">
+                        <svg viewBox="0 0 24 24" class="fill-sky-400" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4zM7 9h10v2H7V9zm0 4h10v2H7v-2z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="text-3xl md:text-5xl font-bold mb-2 uppercase tracking-tight">Attention Is All You Need</h1>
+            <p class="text-lg text-sky-400 font-semibold mb-6 italic">El nacimiento del Transformer (2017)</p>
+            
+            <!-- Sección del Autor -->
+            <div class="bg-sky-500/10 border border-sky-500/30 py-4 px-8 rounded-2xl inline-block mb-6 backdrop-blur-md">
+                <p class="text-sm font-medium">
+                    <span class="text-sky-300 uppercase text-xs block mb-1 font-bold tracking-widest">Presentado por:</span>
+                    <strong class="text-white text-xl">Omar Sebastian Huallpayunca Carrion</strong>
+                </p>
+                <p class="text-xs text-slate-300 mt-1 uppercase tracking-widest font-semibold">Estudiante de Ingeniería de Sistemas e Informática</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 text-[10px] text-slate-400 border-t border-white/10 pt-4">
                 <span>Ashish Vaswani</span> • <span>Noam Shazeer</span> • <span>Niki Parmar</span> • <span>Jakob Uszkoreit</span> • <span>Llion Jones</span> • <span>Aidan N. Gomez</span> • <span>Łukasz Kaiser</span> • <span>Illia Polosukhin</span>
             </div>
         </div>
@@ -42,175 +75,45 @@
 
     <main class="max-w-6xl mx-auto px-6 py-12">
         
-        <!-- Key Concept -->
-        <section class="mb-16">
-            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+        <!-- Concepto Principal -->
+        <section class="mb-12">
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 card-hover">
                 <h2 class="text-3xl font-bold mb-6 text-slate-900 flex items-center">
-                    <span class="bg-sky-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg">!</span>
-                    El Concepto Disruptivo
+                    <span class="bg-sky-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg font-bold shadow-lg shadow-sky-200">1</span>
+                    La Revolución del Transformer
                 </h2>
                 <p class="text-lg leading-relaxed text-slate-600">
-                    Antes del Transformer, el procesamiento de secuencias dependía de <strong>RNNs (Recurrent Neural Networks)</strong> y <strong>CNNs</strong>. Estos modelos procesaban la información paso a paso, lo que limitaba la paralelización. El Transformer propone eliminar la recurrencia por completo, utilizando únicamente <strong>mecanismos de atención</strong> para dibujar dependencias globales entre la entrada y la salida.
+                    Este modelo propuso una arquitectura basada <strong>exclusivamente en mecanismos de atención</strong>, eliminando la necesidad de redes recurrentes (RNN) o convolucionales (CNN). Esto permite procesar datos en paralelo y entender relaciones entre palabras sin importar su distancia.
                 </p>
             </div>
         </section>
 
-        <!-- Architecture Grid -->
-        <section class="grid md:grid-cols-2 gap-8 mb-16">
-            <div class="space-y-6">
-                <h2 class="text-2xl font-bold text-slate-900 italic underline decoration-sky-500">La Arquitectura</h2>
-                
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card-hover">
-                    <h3 class="font-bold text-sky-600 mb-2">Encoder (Codificador)</h3>
-                    <p class="text-sm text-slate-500 mb-4">Stack de N=6 capas idénticas.</p>
-                    <ul class="list-disc list-inside text-sm space-y-2 text-slate-700">
-                        <li>Multi-Head Self-Attention.</li>
-                        <li>Position-wise Feed-Forward Network.</li>
-                        <li>Conexiones residuales y Normalización de Capa.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 card-hover">
-                    <h3 class="font-bold text-indigo-600 mb-2">Decoder (Decodificador)</h3>
-                    <p class="text-sm text-slate-500 mb-4">Stack de N=6 capas idénticas.</p>
-                    <ul class="list-disc list-inside text-sm space-y-2 text-slate-700">
-                        <li>Masked Multi-Head Attention (evita ver el futuro).</li>
-                        <li>Encoder-Decoder Attention (mecanismo de cruce).</li>
-                        <li>Estructura auto-regresiva.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- SVG Diagram Placeholder Logic -->
-            <div class="bg-slate-900 rounded-2xl p-8 flex flex-col items-center justify-center text-white attention-glow">
-                <h3 class="text-xl font-bold mb-6 text-sky-400">Flujo de Datos</h3>
-                <div class="relative w-full max-w-xs space-y-4 text-center">
-                    <div class="bg-sky-500/20 border border-sky-500 p-2 rounded text-xs uppercase tracking-widest">Salida: Probabilidades</div>
-                    <div class="bg-slate-700 p-2 rounded text-xs">Softmax & Linear</div>
-                    <div class="flex gap-2">
-                        <div class="flex-1 bg-indigo-500/40 p-4 border border-indigo-400 rounded">DECODER</div>
-                        <div class="flex-1 bg-sky-500/40 p-4 border border-sky-400 rounded">ENCODER</div>
-                    </div>
-                    <div class="flex justify-between items-center px-4">
-                        <div class="h-8 w-0.5 bg-slate-600"></div>
-                        <div class="h-8 w-0.5 bg-slate-600"></div>
-                    </div>
-                    <div class="bg-slate-800 p-2 rounded text-xs italic">Positional Encoding + Embeddings</div>
-                </div>
-                <p class="mt-8 text-slate-400 text-xs text-center italic">Representación simplificada del modelo Transformer</p>
-            </div>
-        </section>
-
-        <!-- Scaled Dot-Product Attention -->
-        <section class="mb-16 bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
-            <h2 class="text-2xl font-bold mb-8 text-slate-900">El Motor: Scaled Dot-Product Attention</h2>
+        <!-- Mecanismo de Atención -->
+        <section class="mb-12 bg-white rounded-2xl p-8 shadow-sm border border-slate-200 card-hover">
+            <h2 class="text-3xl font-bold mb-8 text-slate-900 flex items-center">
+                <span class="bg-sky-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg font-bold shadow-lg shadow-sky-200">2</span>
+                Scaled Dot-Product Attention
+            </h2>
             <div class="flex flex-col md:flex-row gap-8 items-center">
                 <div class="flex-1 space-y-4">
-                    <p class="text-slate-600">
-                        El núcleo de la atención mapea un <strong>Query (Q)</strong> y un set de <strong>Key-Value (K, V)</strong> pares a una salida.
-                    </p>
-                    <div class="bg-slate-100 p-6 rounded-lg border-l-4 border-sky-500">
-                        <code class="code-font text-sky-700 text-lg">
+                    <p class="text-slate-600 mb-4">La fórmula central que permite al modelo "enfocarse" en lo relevante:</p>
+                    <div class="bg-slate-100 p-6 rounded-xl border-l-8 border-sky-500 shadow-inner">
+                        <code class="code-font text-sky-700 text-xl font-bold">
                             Attention(Q, K, V) = softmax(QKᵀ / √dₖ)V
                         </code>
                     </div>
-                    <p class="text-sm text-slate-500">
-                        *El factor de escala 1/√dₖ previene que el producto punto crezca demasiado, evitando gradientes pequeños en la función softmax.
-                    </p>
-                </div>
-                <div class="flex-1 grid grid-cols-2 gap-4">
-                    <div class="bg-sky-50 p-4 rounded-xl text-center">
-                        <span class="block text-2xl font-bold text-sky-600">Q</span>
-                        <span class="text-xs uppercase text-slate-400">Query</span>
-                    </div>
-                    <div class="bg-indigo-50 p-4 rounded-xl text-center">
-                        <span class="block text-2xl font-bold text-indigo-600">K</span>
-                        <span class="text-xs uppercase text-slate-400">Key</span>
-                    </div>
-                    <div class="bg-emerald-50 p-4 rounded-xl text-center col-span-2">
-                        <span class="block text-2xl font-bold text-emerald-600">V</span>
-                        <span class="text-xs uppercase text-slate-400">Value</span>
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Multi-Head Attention Explanation -->
-        <section class="mb-16 grid md:grid-cols-3 gap-8">
-            <div class="md:col-span-2 bg-slate-900 text-white rounded-2xl p-8">
-                <h3 class="text-xl font-bold mb-4 text-sky-400 italic">Multi-Head Attention</h3>
-                <p class="text-slate-300 mb-6">
-                    En lugar de una sola función de atención, el modelo proyecta Q, K y V múltiples veces (h=8) en paralelo. Esto permite al modelo "atender" a información de diferentes subespacios de representación en diferentes posiciones simultáneamente.
-                </p>
-                <div class="flex items-center gap-2">
-                    <div class="h-2 w-2 bg-sky-500 rounded-full animate-pulse"></div>
-                    <span class="text-xs text-slate-400 uppercase tracking-widest">Paralelización máxima alcanzada</span>
-                </div>
-            </div>
-            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 flex flex-col justify-center items-center text-center">
-                <span class="text-5xl font-bold text-sky-500 mb-2">512</span>
-                <span class="text-xs text-slate-400 uppercase">Dimensión del modelo (d_model)</span>
-            </div>
-        </section>
-
-        <!-- Results Table -->
-        <section class="mb-16">
-            <h2 class="text-2xl font-bold mb-6 text-slate-900">Resultados en Traducción (BLEU)</h2>
-            <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
-                <table class="w-full text-left">
-                    <thead class="bg-slate-50 border-b border-slate-200">
-                        <tr>
-                            <th class="p-4 font-semibold text-slate-600">Modelo</th>
-                            <th class="p-4 font-semibold text-slate-600">EN-DE</th>
-                            <th class="p-4 font-semibold text-slate-600">EN-FR</th>
-                            <th class="p-4 font-semibold text-slate-600">Costo (FLOPs)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        <tr>
-                            <td class="p-4 font-medium">ConvS2S [8]</td>
-                            <td class="p-4 text-slate-600">26.36</td>
-                            <td class="p-4 text-slate-600">41.29</td>
-                            <td class="p-4 text-slate-600">1.2 · 10²¹</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 font-medium">GNMT + RL [31]</td>
-                            <td class="p-4 text-slate-600">26.30</td>
-                            <td class="p-4 text-slate-600">41.16</td>
-                            <td class="p-4 text-slate-600">1.1 · 10²¹</td>
-                        </tr>
-                        <tr class="bg-sky-50">
-                            <td class="p-4 font-bold text-sky-700">Transformer (Big)</td>
-                            <td class="p-4 font-bold text-sky-700">28.40</td>
-                            <td class="p-4 font-bold text-sky-700">41.00</td>
-                            <td class="p-4 font-bold text-sky-700 underline decoration-sky-300">2.3 · 10¹⁹</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="mt-4 text-sm text-slate-500 text-center italic">
-                El Transformer (Big) superó el estado del arte con un costo de entrenamiento significativamente menor (3.5 días en 8 GPUs).
-            </p>
-        </section>
-
-        <!-- Conclusion -->
+        <!-- Pie de Página -->
         <footer class="text-center py-12 border-t border-slate-200">
-            <h2 class="text-2xl font-bold mb-4">Conclusión</h2>
-            <p class="max-w-2xl mx-auto text-slate-600">
-                El Transformer demostró que la atención es suficiente para tareas de transducción de secuencias, eliminando las limitaciones de la arquitectura recurrente y permitiendo la creación de modelos mucho más grandes y eficientes como los que conocemos hoy (GPT, BERT, Claude, Gemini).
-            </p>
-            <div class="mt-8">
-                <a href="https://github.com/tensorflow/tensor2tensor" target="_blank" class="inline-block bg-slate-900 text-white px-6 py-2 rounded-full font-semibold hover:bg-slate-700 transition-colors">
-                    Ver Código Original (Tensor2Tensor)
-                </a>
-            </div>
+            <p class="text-slate-400 text-xs mb-3 uppercase tracking-widest font-bold">Versión 2.0 - Control de Versiones Git</p>
+            <p class="text-slate-900 font-extrabold text-xl">Omar Sebastian Huallpayunca Carrion</p>
+            <p class="text-sky-600 font-semibold uppercase text-sm tracking-tighter">Universidad Continental | Escuela de Ingeniería de Sistemas</p>
         </footer>
 
     </main>
 
-    <script>
-        // Efecto simple de scroll revelador o interacciones adicionales pueden ir aquí
-        console.log("Infografía cargada: Attention Is All You Need.");
-    </script>
 </body>
 </html>
