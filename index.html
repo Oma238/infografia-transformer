@@ -1,119 +1,170 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infografía: Attention Is All You Need</title>
+    <title>Infografía: Attention Is All You Need | UC</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ucRed: '#E1251B',
+                        ucDark: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        .code-font {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-        }
-        .card-hover:hover {
-            transform: translateY(-5px);
-            transition: all 0.3s ease;
-        }
-        .attention-glow {
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
-        }
+        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+        .dark .glass { background: rgba(0, 0, 0, 0.3); }
     </style>
 </head>
-<body class="text-slate-800">
+<body class="bg-slate-50 text-slate-900 dark:bg-gray-950 dark:text-gray-100">
 
-    <!-- Sección de Cabecera -->
-    <header class="gradient-bg text-white py-12 px-6 text-center border-b-4 border-sky-500">
-        <div class="max-w-4xl mx-auto">
-            
-            <!-- Contenedor de Logos -->
-            <div class="flex justify-between items-center mb-8">
-                <!-- Logo Universidad Continental -->
-                <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/20">
-                    <p class="text-[10px] uppercase tracking-tighter text-sky-300 font-bold mb-1">Universidad Continental</p>
-                    <div class="w-12 h-12 flex items-center justify-center mx-auto">
-                        <svg viewBox="0 0 24 24" class="fill-sky-400" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 3L1 9l11 6 11-6-11-6zm0 18l-10-5V9l10 5 10-5v9l-10 5z"/>
-                        </svg>
+    <!-- Botón Modo Oscuro -->
+    <div class="fixed top-4 right-4 z-50">
+        <button onclick="document.documentElement.classList.toggle('dark')" class="p-3 rounded-full bg-ucRed text-white shadow-lg hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Cabecera Institucional -->
+    <header class="relative overflow-hidden bg-ucDark text-white py-16 px-6 border-b-8 border-ucRed">
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#grid)" /></svg>
+            <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/></pattern></defs>
+        </div>
+        
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="flex justify-between items-center mb-10">
+                <!-- Logo UC Placeholder -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-ucRed rounded-lg flex items-center justify-center font-bold text-2xl">C</div>
+                    <div class="text-left">
+                        <p class="text-xs font-bold tracking-widest text-ucRed">UNIVERSIDAD</p>
+                        <p class="text-lg font-bold leading-none">CONTINENTAL</p>
                     </div>
                 </div>
-
-                <!-- Logo Ingeniería de Sistemas -->
-                <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/20">
-                    <p class="text-[10px] uppercase tracking-tighter text-sky-300 font-bold mb-1">Ing. de Sistemas</p>
-                    <div class="w-12 h-12 flex items-center justify-center mx-auto">
-                        <svg viewBox="0 0 24 24" class="fill-sky-400" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 18V6h16v12H4zM7 9h10v2H7V9zm0 4h10v2H7v-2z"/>
-                        </svg>
-                    </div>
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest">Facultad de Ingeniería</p>
+                    <p class="text-sm font-semibold text-gray-200">Sistemas e Informática</p>
                 </div>
             </div>
 
-            <h1 class="text-3xl md:text-5xl font-bold mb-2 uppercase tracking-tight">Attention Is All You Need</h1>
-            <p class="text-lg text-sky-400 font-semibold mb-6 italic">El nacimiento del Transformer (2017)</p>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tighter">ATTENTION IS ALL YOU NEED</h1>
+            <p class="text-xl text-gray-400 italic mb-8">El paper que revolucionó la Inteligencia Artificial (2017)</p>
             
-            <!-- Sección del Autor -->
-            <div class="bg-sky-500/10 border border-sky-500/30 py-4 px-8 rounded-2xl inline-block mb-6 backdrop-blur-md">
-                <p class="text-sm font-medium">
-                    <span class="text-sky-300 uppercase text-xs block mb-1 font-bold tracking-widest">Presentado por:</span>
-                    <strong class="text-white text-xl">Omar Sebastian Huallpayunca Carrion</strong>
-                </p>
-                <p class="text-xs text-slate-300 mt-1 uppercase tracking-widest font-semibold">Estudiante de Ingeniería de Sistemas e Informática</p>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-4 text-[10px] text-slate-400 border-t border-white/10 pt-4">
-                <span>Ashish Vaswani</span> • <span>Noam Shazeer</span> • <span>Niki Parmar</span> • <span>Jakob Uszkoreit</span> • <span>Llion Jones</span> • <span>Aidan N. Gomez</span> • <span>Łukasz Kaiser</span> • <span>Illia Polosukhin</span>
+            <div class="glass border border-white/20 inline-flex items-center gap-4 py-4 px-8 rounded-2xl">
+                <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-xl font-bold border-2 border-ucRed">O</div>
+                <div class="text-left">
+                    <p class="text-ucRed text-xs font-bold uppercase tracking-widest">Estudiante Expositor</p>
+                    <p class="text-xl font-bold">Omar Sebastian Huallpayunca Carrion</p>
+                </div>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 py-12">
+    <main class="max-w-5xl mx-auto px-6 py-16">
         
-        <!-- Concepto Principal -->
-        <section class="mb-12">
-            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 card-hover">
-                <h2 class="text-3xl font-bold mb-6 text-slate-900 flex items-center">
-                    <span class="bg-sky-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg font-bold shadow-lg shadow-sky-200">1</span>
-                    La Revolución del Transformer
+        <!-- Sección 1: El Concepto -->
+        <section class="grid md:grid-cols-2 gap-12 items-center mb-24">
+            <div>
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <span class="text-ucRed text-4xl">01</span> La Revolución
                 </h2>
-                <p class="text-lg leading-relaxed text-slate-600">
-                    Este modelo propuso una arquitectura basada <strong>exclusivamente en mecanismos de atención</strong>, eliminando la necesidad de redes recurrentes (RNN) o convolucionales (CNN). Esto permite procesar datos en paralelo y entender relaciones entre palabras sin importar su distancia.
+                <p class="text-lg text-slate-600 dark:text-gray-400 leading-relaxed mb-6">
+                    El modelo **Transformer** propuso una arquitectura basada únicamente en mecanismos de atención, eliminando las redes recurrentes (RNN). Esto permitió una paralelización masiva y un entrenamiento mucho más rápido.
+                </p>
+                <div class="p-4 bg-ucRed/10 border-l-4 border-ucRed rounded-r-xl">
+                    <p class="text-sm italic">"La atención permite al modelo enfocarse en palabras clave sin importar su distancia en el texto."</p>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-gray-800">
+                <!-- SVG: Representación Arquitectura -->
+                <svg viewBox="0 0 200 160" class="w-full h-auto">
+                    <rect x="70" y="20" width="60" height="30" rx="4" class="fill-ucRed" />
+                    <text x="100" y="40" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Output</text>
+                    <path d="M100 50 L100 70" stroke="currentColor" stroke-dasharray="4" />
+                    <rect x="50" y="70" width="100" height="40" rx="8" class="fill-slate-200 dark:fill-gray-800 stroke-ucRed" stroke-width="2" />
+                    <text x="100" y="95" text-anchor="middle" class="fill-slate-800 dark:fill-white" font-size="10">TRANSFORMER</text>
+                    <path d="M100 110 L100 130" stroke="currentColor" stroke-dasharray="4" />
+                    <rect x="70" y="130" width="60" height="20" rx="4" class="fill-slate-400" />
+                    <text x="100" y="143" text-anchor="middle" fill="white" font-size="8">Input</text>
+                </svg>
+                <p class="text-center text-xs text-gray-500 mt-4 italic">Diagrama simplificado de flujo</p>
+            </div>
+        </section>
+
+        <!-- Sección 2: Multi-Head Attention -->
+        <section class="mb-24">
+            <div class="bg-ucDark text-white rounded-3xl p-10 relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 p-8 opacity-20">
+                    <svg width="120" height="120" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="40" stroke="white" stroke-width="2" fill="none" />
+                        <path d="M50 10 L50 90 M10 50 L90 50" stroke="white" stroke-width="2" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-8">Multi-Head Attention</h2>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <p class="text-ucRed font-bold text-4xl mb-2">8</p>
+                        <p class="text-sm text-gray-400 uppercase">Cabezales (Heads)</p>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <p class="text-ucRed font-bold text-4xl mb-2">512</p>
+                        <p class="text-sm text-gray-400 uppercase">Dimensión (d_model)</p>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                        <p class="text-ucRed font-bold text-4xl mb-2">v3.0</p>
+                        <p class="text-sm text-gray-400 uppercase">Optimización</p>
+                    </div>
+                </div>
+                <p class="mt-8 text-gray-400 max-w-2xl">
+                    Cada "cabeza" de atención aprende diferentes aspectos del lenguaje, como la gramática, el significado o el contexto temporal, permitiendo una comprensión profunda de la oración.
                 </p>
             </div>
         </section>
 
-        <!-- Mecanismo de Atención -->
-        <section class="mb-12 bg-white rounded-2xl p-8 shadow-sm border border-slate-200 card-hover">
-            <h2 class="text-3xl font-bold mb-8 text-slate-900 flex items-center">
-                <span class="bg-sky-500 text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg font-bold shadow-lg shadow-sky-200">2</span>
-                Scaled Dot-Product Attention
-            </h2>
-            <div class="flex flex-col md:flex-row gap-8 items-center">
-                <div class="flex-1 space-y-4">
-                    <p class="text-slate-600 mb-4">La fórmula central que permite al modelo "enfocarse" en lo relevante:</p>
-                    <div class="bg-slate-100 p-6 rounded-xl border-l-8 border-sky-500 shadow-inner">
-                        <code class="code-font text-sky-700 text-xl font-bold">
-                            Attention(Q, K, V) = softmax(QKᵀ / √dₖ)V
-                        </code>
-                    </div>
+        <!-- Sección 3: Resultados -->
+        <section class="mb-24">
+            <h2 class="text-3xl font-bold mb-10 text-center uppercase tracking-widest">Resultados de Referencia</h2>
+            <div class="grid sm:grid-cols-2 gap-6">
+                <div class="group p-8 rounded-3xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 hover:border-ucRed transition-colors">
+                    <p class="text-sm font-bold text-ucRed mb-2">WMT 2014 EN-DE</p>
+                    <h3 class="text-4xl font-black mb-4">28.4 BLEU</h3>
+                    <p class="text-sm text-slate-500">Superando a todos los modelos previos con una fracción del costo de entrenamiento.</p>
+                </div>
+                <div class="group p-8 rounded-3xl bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 hover:border-ucRed transition-colors">
+                    <p class="text-sm font-bold text-ucRed mb-2">WMT 2014 EN-FR</p>
+                    <h3 class="text-4xl font-black mb-4">41.0 BLEU</h3>
+                    <p class="text-sm text-slate-500">Estableciendo un nuevo estado del arte (SOTA) en traducción automática.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Pie de Página -->
-        <footer class="text-center py-12 border-t border-slate-200">
-            <p class="text-slate-400 text-xs mb-3 uppercase tracking-widest font-bold">Versión 2.0 - Control de Versiones Git</p>
-            <p class="text-slate-900 font-extrabold text-xl">Omar Sebastian Huallpayunca Carrion</p>
-            <p class="text-sky-600 font-semibold uppercase text-sm tracking-tighter">Universidad Continental | Escuela de Ingeniería de Sistemas</p>
-        </footer>
-
     </main>
+
+    <footer class="bg-white dark:bg-gray-950 border-t border-slate-200 dark:border-gray-800 py-16 px-6 text-center">
+        <div class="max-w-md mx-auto">
+            <p class="text-ucRed font-bold mb-2">PROYECTO FINAL DE CURSO</p>
+            <h4 class="text-2xl font-bold mb-1">Omar Sebastian Huallpayunca Carrion</h4>
+            <p class="text-slate-500 dark:text-gray-400 text-sm mb-8">Ingeniería de Sistemas e Informática | Universidad Continental</p>
+            <div class="flex justify-center gap-4 opacity-50">
+                <div class="w-8 h-8 bg-slate-400 rounded-full"></div>
+                <div class="w-8 h-8 bg-slate-400 rounded-full"></div>
+                <div class="w-8 h-8 bg-slate-400 rounded-full"></div>
+            </div>
+            <p class="mt-8 text-[10px] text-gray-400 uppercase tracking-widest">© 2024 • Control de Versiones Git - Versión 4.0</p>
+        </div>
+    </footer>
 
 </body>
 </html>
